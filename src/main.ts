@@ -980,6 +980,17 @@ export default class LeaderHotkeys extends Plugin {
       this.matchHandler.handleKeyDown,
       { capture: true },
     );
+    // Register listener to popouts, as they use a separate Document.
+    this.registerEvent(
+      this.app.workspace.on('window-open', (_, win) => {
+        this.registerDomEvent(
+          win.document,
+          'keydown',
+          this.matchHandler.handleKeyDown,
+          { capture: true },
+        );
+      }),
+    );
     writeConsole('Registered capture-phase "keydown" listener on document.');
 
     const openModalCommand = {
